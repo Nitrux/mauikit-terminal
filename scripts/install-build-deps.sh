@@ -75,6 +75,20 @@ Signed-By: /etc/apt/keyrings/nitrux-mauikit.gpg
 Enabled: yes
 EOF
 
+# libghostty-vt packages use the Nitrux testing repository.
+curl -fsSL https://packagecloud.io/nitrux/testing/gpgkey | gpg --dearmor -o /etc/apt/keyrings/nitrux-testing.gpg
+
+cat <<EOF > /etc/apt/sources.list.d/nitrux-testing.sources
+Types: deb
+Description: Nitrux Testing Repo
+URIs: https://packagecloud.io/nitrux/testing/debian/
+Suites: duke
+Components: main
+Signed-By: /etc/apt/keyrings/nitrux-testing.gpg
+Enabled: yes
+EOF
+
 $APT_COMMAND update -q
 $APT_COMMAND install -y --no-install-recommends \
+    libghostty-vt-dev \
     mauikit
