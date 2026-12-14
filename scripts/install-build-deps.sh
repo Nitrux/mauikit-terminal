@@ -56,7 +56,8 @@ $APT_COMMAND install -y --no-install-recommends \
     qt6-base-dev-tools \
     qt6-base-private-dev \
     qt6-declarative-dev \
-    qt6-declarative-private-dev
+    qt6-declarative-private-dev \
+    qt6-shadertools-dev
 
 
 # -- Add package from our repository.
